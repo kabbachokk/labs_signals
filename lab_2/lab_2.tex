@@ -1,0 +1,174 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{fontspec}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{indentfirst}
+\usepackage{multirow}
+\usepackage{pgfplots}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{titlesec}
+
+\geometry{left=20mm, top=20mm, right=10mm, bottom=20mm, nohead, footskip=10mm}
+\setmainfont{PT Astra Serif}
+\setlength{\parindent}{1.25cm}
+\renewcommand{\baselinestretch}{1.5}
+
+\captionsetup{labelsep=endash}
+\captionsetup[figure]{name={Рисунок}}
+\captionsetup[table]{name={Таблица}}
+
+\titleformat{\section}{\normalfont\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{1em}{}
+
+\def\arraystretch{1.3}%
+
+\begin{document}
+\begin{titlepage}                                                         
+    \newpage                                                                        
+    \begin{center}   
+      Министерство образования и науки Российской Федерации  \\ 
+      \vspace{1em}                                                    
+      {\mdseries
+        Федеральное государственное бюджетное образовательное \\
+        учреждение высшего образования \\
+        «ОМСКИЙ ГОСУДАРСТВЕННЫЙ ТЕХНИЧЕСКИЙ УНИВЕРСИТЕТ»
+      }                               
+      \vspace{1em}      
+
+      {\bfseries Кафедра «Средства связи и информационная безопасность»}  
+
+      \vspace{\fill}                                                         
+                                   
+      {\bfseries ОТЧЕТ } \\                                 
+      по дисциплине «Основы теории сигналов» \\ 
+      по лабораторной работе «Представление сигналов в аналитической форме» \\                                                           
+    \end{center}                                                          
+                                                                                        
+    \vspace{\fill}                                                         
+                                                                                        
+    \hfill\parbox{5cm}{
+      Выполнил\\
+      студент гр. ЗИС-231:\\
+      Белый В.Е. \\
+      \\
+      Проверил:\\
+      к.т.н., доцент \\
+      Ионов А.Б.\\
+    }                                                                                                                              
+                                                                                                                                                                              
+    \vspace{\fill}                                                    
+                                                                                        
+    \begin{center}                                                        
+    Омск, 2026                                                                
+    \end{center}                                                          
+                                                                                        
+\end{titlepage}
+
+\newpage
+\section*{Задание}
+
+На рисунке \ref{fig:original} представлены временные диаграммы исходных сигналов.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{data/fig1.png}
+    \caption{Исходные импульсные сигналы}
+    \label{fig:original}
+\end{figure}
+
+\begin{itemize}
+	\item построить математическую модель заданного импульсного сигнала с использованием функции Хэвисайда;
+	\item определить спектральную плотность заданного импульсного сигнала, построить график модуля и аргумента спектральной плотности;
+	\item выбрать оптимальный шаг дискретизации заданного импульсного сигнала и построить временную диаграмму дискретизированного сигнала;
+	\item восстановить исходный сигнал из дискретизированного с использованием ряда Котельникова; построить временную диаграмму восстановленного сигнала.
+\end{itemize}
+
+\section{Расчетная часть}
+\subsection{Математическая модель сигналов}
+Каждый сигнал представлен кусочно-линейной функцией, которую можно выразить через сумму функций Хэвисайда $H(t)$:
+\begin{equation}
+u(t) = \sum_{i=1}^{N-1} \left[ u(t_i) + \frac{u(t_{i+1})-u(t_i)}{t_{i+1}-t_i}(t-t_i) \right] \left[ H(t-t_i) - H(t-t_{i+1}) \right]
+\end{equation}
+Для сигнала 1 такой вид позволяет точно описать все участки линейного изменения амплитуды.
+
+\subsection{Спектральная плотность}
+Спектральная плотность определялась с помощью дискретного преобразования Фурье (ДПФ) для аналогового представления сигнала с высокой частотой дискретизации (1000 Гц) по формуле (\ref{eq:fft}):
+\begin{equation}
+S(f) = \int_{-\infty}^{\infty} u(t) e^{-j2\pi ft} dt
+\label{eq:fft}
+\end{equation}
+Графики модуля и аргумента спектральной плотности для сигнала 1 приведены на рисунке \ref{fig:spec1}, для сигнала 2 — на рисунке \ref{fig:spec2}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{data/fig2.png}
+    \caption{Модуль и аргумент спектральной плотности (сигнал 1)}
+    \label{fig:spec1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{data/fig3.png}
+    \caption{Модуль и аргумент спектральной плотности (сигнал 2)}
+    \label{fig:spec2}
+\end{figure}
+
+\subsection{Выбор шага дискретизации}
+Согласно теореме Котельникова, шаг дискретизации выбирается из условия $T_s \leq 1/(2f_{max})$, где $f_{max}$ — верхняя граничная частота спектра. В расчетах $f_{max}$ определялась по уровню 0.05 от максимального значения модуля спектральной плотности.
+
+\begin{table}[H]
+\centering
+\caption{Параметры дискретизации}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Сигнал & $f_{max}$, Гц & Частота дискретизации $f_d$, Гц & Шаг $T_s$, с \\
+\hline
+1 & 1.34 & 2.69 & 0.3724 \\
+\hline
+2 & 1.10 & 2.20 & 0.4551 \\
+\hline
+\end{tabular}
+\end{table}
+
+На рисунке \ref{fig:sampled} показаны исходные аналоговые сигналы и их дискретизированные версии с выбранными шагами.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{data/fig4.png}
+    \caption{Дискретизация сигналов с оптимальным шагом}
+    \label{fig:sampled}
+\end{figure}
+
+\subsection{Восстановление сигнала по Котельникову}
+Восстановление выполнено с помощью интерполяционного ряда Котельникова (\ref{eq:kotelnikov}):
+\begin{equation}
+u(t) = \sum_{n=-\infty}^{\infty} u(nT_s) \cdot \operatorname{sinc}\left(\frac{t - nT_s}{T_s}\right),
+\label{eq:kotelnikov}
+\end{equation}
+где $\operatorname{sinc}(x) = \frac{\sin(\pi x)}{\pi x}$.
+
+Результаты восстановления для обоих сигналов представлены на рисунке \ref{fig:reconstructed}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{data/fig5.png}
+    \caption{Сравнение исходных и восстановленных сигналов}
+    \label{fig:reconstructed}
+\end{figure}
+
+\section{Заключение}
+В ходе работы:
+\begin{itemize}
+    \item построены математические модели сигналов на основе кусочно-линейного представления с использованием функции Хэвисайда;
+    \item определены спектральные плотности сигналов, построены графики модуля и аргумента;
+    \item выбраны оптимальные шаги дискретизации на основе анализа ширины спектра;
+    \item выполнена дискретизация сигналов и их восстановление по теореме Котельникова. Восстановленные сигналы с высокой точностью совпадают с исходными, что подтверждает корректность выбора частоты дискретизации.
+\end{itemize}
+
+\end{document}
